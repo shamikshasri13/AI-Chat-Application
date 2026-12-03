@@ -1,0 +1,72 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Chat Assistant</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="app-container">
+
+    <aside class="sidebar">
+        <h2>✦ AI Assistant</h2>
+
+        <button class="new-chat" onclick="newChat()">
+            + New Chat
+        </button>
+
+        <p class="side-note">Your personal AI workspace</p>
+
+        <div class="sidebar-bottom">
+            Powered by Groq AI
+        </div>
+    </aside>
+
+    <main class="chat-area">
+
+        <header>
+            <h3>AI Chat Assistant</h3>
+            <span class="status">● Online</span>
+        </header>
+
+        <div class="settings">
+            <label for="instructions">⚙ Custom Instructions</label>
+            <input
+                type="text"
+                id="instructions"
+                placeholder="Example: Explain everything in simple English..."
+            >
+        </div>
+
+        <section class="welcome" id="welcome">
+            <div class="ai-icon">✦</div>
+            <h1>How can I help you today?</h1>
+            <p>Ask anything. Let's explore ideas together.</p>
+        </section>
+
+        <section class="messages" id="messages"></section>
+
+        <div class="input-area">
+            <textarea
+                id="userInput"
+                placeholder="Message your AI assistant..."
+                rows="1"
+            ></textarea>
+
+            <button id="sendBtn" onclick="sendMessage()">➤</button>
+        </div>
+
+        <p class="footer-note">
+            AI can make mistakes. Verify important information.
+        </p>
+
+    </main>
+</div>
+
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+
+</body>
+</html>
